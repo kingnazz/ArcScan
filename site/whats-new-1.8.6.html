@@ -9,7 +9,7 @@
     <link rel="icon" href="assets/favicon.png" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#000000" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'sha256-+wRdECfesb9EKRlPNQ3KHykLjCiO+i2x+7ngu9/CDgs='; connect-src 'self'; base-uri 'none'; form-action 'none'" />
     <link rel="stylesheet" href="arcscan.v5.css" />
   </head>
   <body>
@@ -78,6 +78,7 @@
         </div>
       </div>
     </main>
-    <footer class="footer"><div class="wrap"><p class="footer-note">ArcScan is free and open source under the MIT license. Scan only networks you own or are authorised to inspect.</p></div></footer>
+    <footer class="footer"><div class="wrap"><p class="footer-note">© <span data-footer-year></span> · ArcScan is free and open source under the MIT license. Scan only networks you own or are authorised to inspect.</p></div></footer>
+    <script src="footer-year.js" integrity="sha256-+wRdECfesb9EKRlPNQ3KHykLjCiO+i2x+7ngu9/CDgs=" defer></script>
   </body>
 </html>
