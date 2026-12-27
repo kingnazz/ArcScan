@@ -1185,6 +1185,13 @@ await step("the portable screenshot loads at its stated size with real alt text"
   return `${shots.length} screenshots`;
 });
 
+await step("the footer shows the visitor's local year", async () => {
+  const year = await page.locator("footer [data-footer-year]").textContent();
+  const expected = await page.evaluate(() => String(new Date().getFullYear()));
+  if (year !== expected) throw new Error(`expected ${expected}, saw ${year}`);
+  return year;
+});
+
 await step("the What's New page adds no new stylesheet, script or font", async () => {
   const assets = await page.evaluate(() => ({
     styles: Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map((n) => n.getAttribute("href")),
@@ -1195,12 +1202,12 @@ await step("the What's New page adds no new stylesheet, script or font", async (
   if (assets.styles.join() !== "arcscan.v5.css") {
     throw new Error(`unexpected stylesheets: ${assets.styles.join(", ")}`);
   }
-  if (assets.scripts.join() !== "arcscan.v5.js") {
+  if (assets.scripts.join() !== "footer-year.js,arcscan.v5.js") {
     throw new Error(`unexpected scripts: ${assets.scripts.join(", ")}`);
   }
   if (assets.inline > 0) throw new Error(`${assets.inline} inline scripts`);
   if (assets.fonts > 0) throw new Error("an external font was linked");
-  return "one shared stylesheet, one shared script";
+  return "one shared stylesheet, two shared scripts";
 });
 
 await step("heading levels on the What's New page never skip", async () => {
